@@ -1,0 +1,25 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.VC.db
+# Visual Studio project files
+*.sln
+*.slnx
+*.vcxproj
+*.filters
+# Build results
+Debug/
+Release/
+x64/
+x86/
+*.obj
+*.exe
+*.pdb
+*.ilk
+*.log
+*.tlog
+
+# CMake 
+CMakeFiles/
+CMakeCache.txt
