@@ -2,6 +2,7 @@
 #include<vector>
 #include<string>
 #include<unordered_map>
+#include<algorithm>
 using namespace std;
 //bool isAnagram(string s, string t) {
 //	if (s.length() != t.length())
@@ -44,6 +45,23 @@ using namespace std;
 //}
 
 vector<vector<string>> groupAnagrams(vector<string>& strs) {
+	unordered_map<string, vector<string>> mp;
+
+	for (string s : strs) {
+		string key = s;
+		sort(key.begin(), key.end());
+		mp[key].push_back(s);  
+	}
+
+	vector<vector<string>> result;
+	for (auto pair : mp) {
+		result.push_back(pair.second);
+	}
+
+	return result;
+}
+
+vector<vector<string>> groupAnagrams(vector<string>& strs) {
 	unordered_map<string, vector<string>> groups;
 	for (int i = 0; i < strs.size(); i++) {
 		int cnt[26] = { 0 };
@@ -63,6 +81,32 @@ vector<vector<string>> groupAnagrams(vector<string>& strs) {
 	return result;
 }
 
+
+vector<vector<string>> groupAnagrams(vector<string>& strs) {
+	unordered_map<string, vector<string>> groups;
+	groups.reserve(strs.size());
+
+	for (int i = 0; i < strs.size(); i++) {
+		int cnt[26] = { 0 };
+		for (char c : strs[i]) {
+			cnt[c - 'a']++;
+		}
+
+		string key(26, '\0');
+		for (int k = 0; k < 26; k++) {
+			key[k] = (char)cnt[k];
+		}
+
+		groups[key].push_back(strs[i]);
+	}
+
+	vector<vector<string>> result;
+	result.reserve(groups.size());
+	for (auto& pair : groups) {
+		result.push_back(std::move(pair.second));
+	}
+	return result;
+}
 
 using namespace std;
 int main() {
